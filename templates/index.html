@@ -1,0 +1,54 @@
+{% extends "base.html" %} {% block content %}
+<h2 class="text-2xl font-bold mb-4">Welcome, {{ current_user.username }}</h2>
+
+<div class="bg-white p-4 rounded shadow mb-4">
+  <h3 class="font-bold mb-2">Add Expense</h3>
+  <form method="POST" action="{{ url_for('add_expense') }}" class="flex gap-2">
+    <input
+      name="title"
+      placeholder="Expense Title"
+      class="p-2 border rounded flex-1"
+    />
+    <input
+      type="number"
+      name="amount"
+      step="0.01"
+      placeholder="Amount"
+      class="p-2 border rounded w-32"
+    />
+    <button class="bg-blue-600 text-white px-4 py-2 rounded">Add</button>
+  </form>
+</div>
+
+<div class="bg-white p-4 rounded shadow">
+  <h3 class="font-bold mb-2">Your Expenses</h3>
+  <table class="w-full border">
+    <tr class="bg-gray-200">
+      <th class="p-2">Title</th>
+      <th class="p-2">Amount</th>
+      <th class="p-2">Action</th>
+    </tr>
+    {% for exp in expenses %}
+    <tr>
+      <td class="p-2 text-center">{{ exp.title }}</td>
+      <td class="p-2 text-center">₹ {{ exp.amount }}</td>
+      <td class="border p-2 text-center">
+        <a
+          href="{{ url_for('edit_expense', id=exp.id) }}"
+          class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 mr-2"
+        >
+          Edit
+        </a>
+        <a
+          href="{{ url_for('delete_expense', id=exp.id) }}"
+          class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+        >
+          Delete
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  <p class="mt-4 font-bold">Total: ₹ {{ total }}</p>
+</div>
+{% endblock %}
